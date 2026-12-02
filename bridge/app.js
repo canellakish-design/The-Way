@@ -23,5 +23,6 @@ app.put('/workouts/settings', async (req, res) => { if (!auth(req, res)) return;
 require('./player').attach(app);       // the session to ride, the finished ride, the trainer test page's findings
 require('./intervals').attach(app);    // /intervals/ping and /intervals/status: is intervals.icu connected
 require('./thresholds').attach(app);   // the Tymewear lines (VT1, VT2) the player's zones are drawn from
+require('./blocks').attach(app);       // the training blocks: the plan from intervals.icu grouped into blocks and weeks (the home page)
 if (!ON_NETLIFY) app.use(express.static(path.join(__dirname, '..', 'pwa')));
 module.exports = app;

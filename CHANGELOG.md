@@ -1,5 +1,23 @@
 # The Way — changelog
 
+# Training blocks (2 Dec 2026, branch training-blocks)
+
+The home page is now the plan as training blocks, not loose sessions (Harry: "I want to reorganize the app the way
+into training blocks").
+
+- **#blocks** (pwa/blocks.js, blocks.css): the current block on top, next and past blocks below. Each block: name,
+  dates, goal, the tests that open and close it, sessions done of planned and hard sessions done of planned, and
+  its sessions by week (weeks counted from the block's first day), each marked done, today, planned or missed.
+  A ride opens in the workout player unchanged (#player?id=icu-...); any other session opens to its notes.
+  Blocks are edited at the foot of the page.
+- **GET /blocks, PUT /blocks** (bridge/blocks.js): sessions read live from the intervals.icu calendar, matched to
+  intervals.icu activities (paired first, then same day and kind) and the player's own rides. Blocks kept in the
+  store key `training-blocks`; until one is saved, the block from the Dec 1 ramp test (Dec 1 to 20) shows, marked
+  not saved.
+- The player opens a ride planned on another day (bridge/player.js reads that one event from intervals.icu).
+- Local look without an intervals.icu key: THE_WAY_PLAN_FIXTURE names a JSON file of events and activities
+  (never read on Netlify).
+
 # The plan: a week calendar and a workout builder
 
 The first piece of replacing TrainingPeaks. The Way now owns the plan;

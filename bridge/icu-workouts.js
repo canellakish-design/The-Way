@@ -81,4 +81,44 @@ async function ridesOn(date, st, opts) {
   return events.filter(e => String(e.category || 'WORKOUT').toUpperCase() === 'WORKOUT' && isRideType(e.type)).map(e => workoutOf(e, st));
 }
 
-module.exports = { ridesOn, workoutOf, stepsOf, targetOf, eventsOn };
+// ---------- the training blocks read a range (bridge/blocks.js, 2 Dec 2026) ----------
+// On the PC only, THE_WAY_PLAN_FIXTURE may name a JSON file { events: [...], activities: [...] } in intervals.icu's
+// own shape: the page can then be looked at with no intervals.icu key on the machine. Never read on Netlify.
+function fixture() {
+  const f = envStr('THE_WAY_PLAN_FIXTURE');
+  if (!f || require('./storage').ON_NETLIFY) return null;
+  try { return JSON.parse(require('fs').readFileSync(f, 'utf8')); } catch (e) { return null; }
+}
+const inRange = (d, a, b) => d >= a && d <= b;
+async function getJson(path, opts) {
+  const I = require('./intervals');
+  const r = await ((opts && opts.fetch) || fetch)(`${BASE}/athlete/${encodeURIComponent(envStr('INTERVALS_ICU_ATHLETE_ID'))}${path}`, { headers: I.headers() });
+  if (!r.ok) throw new Error('intervals.icu ' + r.status + ' ' + (await r.text()).slice(0, 160));
+  return r.json();
+}
+// every planned workout between two dates (both kept), any sport
+async function eventsBetween(oldest, newest, opts) {
+  const fx = fixture();
+  if (fx) return { configured: true, fixture: true, events: (fx.events || []).filter(e => inRange(String(e.start_date_local || '').slice(0, 10), oldest, newest)) };
+  if (!require('./intervals').configured()) return { configured: false, events: [] };
+  const j = await getJson(`/events?oldest=${oldest}&newest=${newest}&category=WORKOUT`, opts);
+  return { configured: true, events: Array.isArray(j) ? j : [] };
+}
+// every finished activity between two dates
+async function activitiesBetween(oldest, newest, opts) {
+  const fx = fixture();
+  if (fx) return { configured: true, fixture: true, activities: (fx.activities || []).filter(a => inRange(String(a.start_date_local || '').slice(0, 10), oldest, newest)) };
+  if (!require('./intervals').configured()) return { configured: false, activities: [] };
+  const j = await getJson(`/activities?oldest=${oldest}&newest=${newest}`, opts);
+  return { configured: true, activities: Array.isArray(j) ? j : [] };
+}
+// one planned workout by its intervals.icu id, so a session tapped on another day still opens in the player
+async function eventById(eventId, opts) {
+  const fx = fixture();
+  if (fx) return (fx.events || []).find(e => String(e.id) === String(eventId)) || null;
+  if (!require('./intervals').configured()) return null;
+  try { return await getJson(`/events/${encodeURIComponent(eventId)}`, opts); }
+  catch (e) { if (/ 404 /.test(e.message)) return null; throw e; }
+}
+
+module.exports = { ridesOn, workoutOf, stepsOf, targetOf, eventsOn, eventsBetween, activitiesBetween, eventById, isRideType };

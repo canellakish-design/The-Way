@@ -72,6 +72,12 @@ async function sessionFor(id) {
     if (!w) { const BK = require('./buckets'); const L = await BK.currentLines(today); return { workout: null, settings: st, choices: [], date: today, lines: BK.pick(L), colours: Object.assign({}, BK.COLOURS), buckets_plan: null, intervals_error: icuError }; }
   } else {
     w = all.find(x => x.id === id);
+    // a session tapped in a training block on another day (pwa/blocks.js): read that one event from intervals.icu
+    if (!w && /^icu-\d+$/.test(id)) {
+      const I = require('./icu-workouts');
+      const ev = await I.eventById(id.slice(4)).catch(() => null);
+      if (ev && I.isRideType(ev.type)) w = I.workoutOf(ev, st);
+    }
     if (!w) { const e = new Error('no such workout'); e.status = 404; throw e; }
   }
   const intervals = expand(w.steps || [], st);

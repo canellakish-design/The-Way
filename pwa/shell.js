@@ -1,5 +1,5 @@
 "use strict";
-/* THE WAY — the page around the workout player. Since 26 Nov 2026 the site is only the player (Harry plans, logs and
+/* THE WAY — the page around the workout player and the training blocks (pwa/blocks.js, the home page since 2 Dec 2026). Since 26 Nov 2026 the site is only the player (Harry plans, logs and
    is coached inside Claude), so this replaces app.js: it gives player.js the few things it uses (V, view, nav,
    bridge, esc, hm12, speak) and nothing else. Speech is the device's own voice (speechSynthesis), which is free. */
 const DEFAULT_API = (location.port === "8420") ? "" : "/.netlify/functions/api";
@@ -31,13 +31,19 @@ function speak(t){
   }catch(e){ /* no voice on this device: the line is still written on the page */ }
 }
 
-// One page: the player. Any other hash (an old bookmark to #today, #calendar, #food) lands on it.
+// Two pages (2 Dec 2026): the training blocks (#blocks, the home page) and the player (#player). Any other hash
+// (an old bookmark to #today, #calendar, #food) lands on the blocks.
 function nav(){
   const h = location.hash.replace("#", "").split("?")[0];
-  if (h !== "player"){ location.replace("#player" + (location.hash.includes("?") ? "?" + location.hash.split("?")[1] : "")); return; }
   const n = document.querySelector("nav");
-  if (n) n.innerHTML = `<a class="navback" href="player-test.html">Trainer test</a>`;
-  if (V.player) V.player();
+  if (h === "player"){
+    if (n) n.innerHTML = `<a class="navback" href="#blocks">Blocks</a><a class="navback" href="player-test.html">Trainer test</a>`;
+    if (V.player) V.player();
+    return;
+  }
+  if (h !== "blocks"){ location.replace("#blocks" + (location.hash.includes("?") ? "?" + location.hash.split("?")[1] : "")); return; }
+  if (n) n.innerHTML = `<a class="navback" href="#player">Player</a>`;
+  if (V.blocks) V.blocks();
 }
 window.addEventListener("hashchange", nav);
 if (navigator.serviceWorker && location.protocol === "https:") navigator.serviceWorker.register("service-worker.js").catch(() => {});

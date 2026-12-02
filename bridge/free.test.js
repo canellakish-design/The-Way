@@ -50,12 +50,12 @@ let n = 0; const ok = (name, fn) => Promise.resolve().then(fn).then(() => { n++;
     const src = require('fs').readFileSync(require.resolve('../pwa/player.js'), 'utf8');
     assert.ok(/const HR_Z1 = 116/.test(src) && /HR_Z1_AIM = 110/.test(src) && /function seekStep\(iv\)/.test(src) && /ctl\(ergWatts\(want\)/.test(src));
   });
-  await ok('the site is the player only: one function, no schedules, no pages but the player', async () => {
+  await ok('the site is the player and the training blocks only (2 Dec 2026): one function, no schedules, no other pages', async () => {
     const fs = require('fs'), path = require('path');
     assert.deepStrictEqual(fs.readdirSync(path.join(__dirname, '..', 'netlify', 'functions')), ['api.js']);
     const html = fs.readFileSync(path.join(__dirname, '..', 'pwa', 'index.html'), 'utf8');
     const scripts = [...html.matchAll(/<script src="([a-z-]+)\.js/g)].map(m => m[1]);
-    assert.deepStrictEqual(scripts, ['shell', 'buckets', 'fit', 'edge', 'player']);
+    assert.deepStrictEqual(scripts, ['shell', 'buckets', 'fit', 'edge', 'blocks', 'player']);
   });
   console.log(`${n} passed`);
 })().catch(e => { console.error(e); process.exit(1); });
