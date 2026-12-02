@@ -1,0 +1,9 @@
+<resources xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://developer.garmin.com/downloads/connect-iq/resources.xsd">
+    <string id="AppName">The Way Run</string>
+    <string id="Vt1Title">Low to high line (VT1 heart rate)</string>
+    <string id="Vt2Title">High to peak line (VT2 heart rate)</string>
+    <string id="LinePrompt">beats per minute; 0 takes The Way's line</string>
+    <string id="RecordTitle">Send the run to The Way</string>
+    <string id="BridgeTitle">The Way's address</string>
+    <string id="BridgePrompt">https://thewayforward.netlify.app (or the copy's address)</string>
+</resources>

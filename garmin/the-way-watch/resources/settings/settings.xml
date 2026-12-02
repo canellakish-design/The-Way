@@ -1,0 +1,14 @@
+<settings xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://developer.garmin.com/downloads/connect-iq/resources.xsd">
+    <setting propertyKey="@Properties.vt1_hr" title="@Strings.Vt1Title" prompt="@Strings.LinePrompt">
+        <settingConfig type="numeric" min="0" max="230" />
+    </setting>
+    <setting propertyKey="@Properties.vt2_hr" title="@Strings.Vt2Title" prompt="@Strings.LinePrompt">
+        <settingConfig type="numeric" min="0" max="230" />
+    </setting>
+    <setting propertyKey="@Properties.record" title="@Strings.RecordTitle">
+        <settingConfig type="boolean" />
+    </setting>
+    <setting propertyKey="@Properties.bridge" title="@Strings.BridgeTitle" prompt="@Strings.BridgePrompt">
+        <settingConfig type="alphaNumeric" />
+    </setting>
+</settings>

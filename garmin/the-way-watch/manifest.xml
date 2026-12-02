@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<iq:manifest xmlns:iq="http://www.garmin.com/xml/connectiq" version="3">
+    <!-- The Way on the watch: the Edge field's screen made for a run (garmin/the-way-field is the bike's).
+         Its own app id, so it never replaces the Edge field. Devices: the Forerunner 970 and the fenix 9
+         sizes Harry is weighing, ids from the SDK 9.3.0 Device Reference (read Dec 1 2026):
+         fr970 454x454, fenix947mm (the 9 at 47 and 51 mm) 454x454, fenix9pro47mm 454x454,
+         fenix9pro51mm 466x466, fenix9prosolar47mm 260x260, fenix9prosolar51mm 280x280. -->
+    <iq:application entry="TheWayWatchApp" id="F6A114BA23E94AC4AD3B7BC4F91622B7" launcherIcon="@Drawables.LauncherIcon" minApiLevel="5.0.0" name="@Strings.AppName" type="datafield" version="1.0.0">
+        <iq:products>
+            <iq:product id="fr970"/>
+            <iq:product id="fenix947mm"/>
+            <iq:product id="fenix9pro47mm"/>
+            <iq:product id="fenix9pro51mm"/>
+            <iq:product id="fenix9prosolar47mm"/>
+            <iq:product id="fenix9prosolar51mm"/>
+        </iq:products>
+        <iq:permissions>
+            <iq:uses-permission id="Communications"/>
+        </iq:permissions>
+        <iq:languages>
+            <iq:language>eng</iq:language>
+        </iq:languages>
+        <iq:barrels/>
+    </iq:application>
+</iq:manifest>

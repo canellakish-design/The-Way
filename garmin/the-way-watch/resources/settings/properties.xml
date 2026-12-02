@@ -1,0 +1,9 @@
+<properties xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://developer.garmin.com/downloads/connect-iq/resources.xsd">
+    <!-- No health numbers live in this repo: every line is 0 (not set) until Harry sets it in Garmin Connect.
+         0 means: take the line from The Way when the phone answers at the start of the run. -->
+    <property id="vt1_hr" type="number">0</property>
+    <property id="vt2_hr" type="number">0</property>
+    <!-- off: the run is not sent to the site (the site files what it gets as a ride) -->
+    <property id="record" type="boolean">false</property>
+    <property id="bridge" type="string">https://thewayforward.netlify.app</property>
+</properties>
