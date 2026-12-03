@@ -1,0 +1,3 @@
+# the watch build: the week comes from The Way over the phone
+project.manifest = manifest.xml
+base.sourcePath = source;source-live

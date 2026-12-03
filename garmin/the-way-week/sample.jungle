@@ -1,0 +1,4 @@
+# the simulator build: a made up sample week drawn round the simulator's clock, no phone or site needed.
+# Never put this build on the watch: it shows the sample, not the plan.
+project.manifest = manifest.xml
+base.sourcePath = source;source-sample

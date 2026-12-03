@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<iq:manifest xmlns:iq="http://www.garmin.com/xml/connectiq" version="3">
+    <!-- The Way Week: the training week on the watch, Monday to Sunday top to bottom, a time line through it.
+         A widget, so it sits in the glance loop and opens full screen. Its own app id, never the run field's.
+         Devices as garmin/the-way-watch (SDK 9.3.0 Device Reference, read Dec 1 and Dec 3 2026: all six take a
+         widget and a glance): fr970 454x454, fenix947mm 454x454, fenix9pro47mm 454x454, fenix9pro51mm 466x466,
+         fenix9prosolar47mm 260x260, fenix9prosolar51mm 280x280. -->
+    <iq:application entry="TheWayWeekApp" id="A3EBC40C7B214633ABB64C1B320265C5" launcherIcon="@Drawables.LauncherIcon" minApiLevel="4.0.0" name="@Strings.AppName" type="widget" version="1.0.0">
+        <iq:products>
+            <iq:product id="fr970"/>
+            <iq:product id="fenix947mm"/>
+            <iq:product id="fenix9pro47mm"/>
+            <iq:product id="fenix9pro51mm"/>
+            <iq:product id="fenix9prosolar47mm"/>
+            <iq:product id="fenix9prosolar51mm"/>
+        </iq:products>
+        <iq:permissions>
+            <iq:uses-permission id="Communications"/>
+        </iq:permissions>
+        <iq:languages>
+            <iq:language>eng</iq:language>
+        </iq:languages>
+        <iq:barrels/>
+    </iq:application>
+</iq:manifest>

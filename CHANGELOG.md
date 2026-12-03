@@ -1,5 +1,16 @@
 # The Way — changelog
 
+# The Way Week on the watch (Dec 3 2026, branch week-boxes)
+
+## Added
+- **garmin/the-way-week**: a Connect IQ widget for the Forerunner 970 and the fenix 9 sizes. The week Monday to
+  Sunday top to bottom, a time line through it (Monday 12:00 AM to Sunday midnight), each session on the line at
+  its start time with its time and kind, the arrow's point at now. Done green, missed red, under way amber, today
+  outlined, a fully done day filled. A box opens the day. A glance with today's next session and the week as seven
+  small boxes. A sample build (sample.jungle) for the simulator.
+- **GET /garmin/week** (bridge/week.js, tested: node bridge/week.test.js): the week from intervals.icu, small enough
+  for the watch, done from a paired or same-day activity. Read only.
+
 # The plan: a week calendar and a workout builder
 
 The first piece of replacing TrainingPeaks. The Way now owns the plan;

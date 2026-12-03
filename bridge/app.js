@@ -47,6 +47,7 @@ require('./signature').attach(app);
 require('./lifts').attach(app);
 require('./strava').attach(app);
 require('./garmin').attach(app);
+require('./week').attach(app);         // the training week for The Way Week on the watch (garmin/the-way-week)
 require('./thresholds').attach(app);
 require('./kitchen').attach(app);
 require('./batches').attach(app);
